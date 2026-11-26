@@ -17,7 +17,7 @@ public class HtmlAsciiOutput implements AsciiOutput {
     private final String filename;
 
     public HtmlAsciiOutput(String filename, String fontName) {
-        this.fontName = fontName;
+        this.fontName = fontName; //fe
         this.filename = filename;
     }
 
