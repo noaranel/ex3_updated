@@ -72,14 +72,11 @@ public class Shell {
             System.out.print(PROMPT);
             String input = KeyboardInput.readLine();
             String[] tokens = input.trim().split(TOKEN_DELIMITER);
-
-            Command command = commands.get(tokens[0]);
-            if (command == null) {
-                System.out.println(INVALID_COMMAND_MSG);
-                continue;
-            }
-
             try {
+                Command command = commands.get(tokens[0]);
+                if (command == null) {
+                    throw new ShellCommandException(INVALID_COMMAND_MSG);
+                }
                 command.execute(tokens);
             } catch (ShellCommandException e) {
                 System.out.println(e.getMessage());

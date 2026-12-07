@@ -52,6 +52,9 @@ public class SubImgCharMatcher {
      * @return the best-matching character.
      */
     public char getCharByImageBrightness(double brightness) {
+        if (activeChars.isEmpty()) {
+            throw new IllegalStateException("Character set is empty.");
+        }
         if (isNormalizedDirty) {
             rebuildNormalizedMap();
         }

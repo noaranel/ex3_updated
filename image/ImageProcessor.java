@@ -78,7 +78,7 @@ public class ImageProcessor {
      * @param image the original image.
      * @return a new padded Image, or the original if already a power of two.
      */
-    public static Image padImage(Image image) {
+    private static Image padImage(Image image) {
         int origWidth = image.getWidth();
         int origHeight = image.getHeight();
         int newWidth = nextPowerOfTwo(origWidth);
@@ -118,7 +118,7 @@ public class ImageProcessor {
      * @param cols         the number of sub-image columns.
      * @return a 2D array of sub-images.
      */
-    public static Image[][] splitImage(Image paddedImage, int subImageSize, int rows, int cols) {
+    private static Image[][] splitImage(Image paddedImage, int subImageSize, int rows, int cols) {
         Image[][] subImages = new Image[rows][cols];
 
         for (int r = 0; r < rows; r++) {
@@ -145,7 +145,7 @@ public class ImageProcessor {
      * @param subImage the sub-image to evaluate.
      * @return the normalized brightness value in [0, 1].
      */
-    public static double calculateBrightness(Image subImage) {
+    private static double calculateBrightness(Image subImage) {
         int width = subImage.getWidth();
         int height = subImage.getHeight();
         double totalGrey = 0.0;

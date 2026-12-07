@@ -18,7 +18,14 @@ public class CharRangeParser {
     private static final char RANGE_SEPARATOR = '-';
     private static final int SINGLE_CHAR_LENGTH = 1;
     private static final int RANGE_LENGTH = 3;
+    private static final int END_OF_RANGE = 2;
 
+    /**
+     * Private constructor to prevent instantiation of this utility class.
+     */
+    private CharRangeParser() {
+        // Private constructor to prevent instantiation
+    }
     /**
      * Parses the argument token into a list of valid ASCII characters (32..126).
      *
@@ -54,7 +61,7 @@ public class CharRangeParser {
 
         if (arg.length() == RANGE_LENGTH && arg.charAt(1) == RANGE_SEPARATOR) {
             char start = arg.charAt(0);
-            char end = arg.charAt(2);
+            char end = arg.charAt(END_OF_RANGE);
             validateAscii(start);
             validateAscii(end);
 

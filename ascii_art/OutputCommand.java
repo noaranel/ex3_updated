@@ -15,6 +15,7 @@ public class OutputCommand implements Command {
     private static final String HTML_FONT = "Courier New";
     private static final String FORMAT_ERROR_MSG =
             "Did not change output method due to incorrect format.";
+    private static final int VALID_ARG_LENGTH = 2;
 
     private final Shell shell;
 
@@ -35,7 +36,7 @@ public class OutputCommand implements Command {
      */
     @Override
     public void execute(String[] args) throws ShellCommandException {
-        if (args.length < 2) {
+        if (args.length < VALID_ARG_LENGTH) {
             throw new ShellCommandException(FORMAT_ERROR_MSG);
         }
 
